@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Árbol de Amor Animado</title>
+    <!-- Autoría y derechos -->
+    <meta name="author" content="kati xd">
+    <meta name="copyright" content="katixd - Código libre no comercial">
+    <meta name="description" content="Árbol de Amor Animado: una sorpresa interactiva y romántica para dedicar a tu pareja o ser querido. Código libre para uso personal, educativo o de inspiración.">
+    <meta name="keywords" content="amor, sorpresa, romántico, dedicatoria, animación, árbol, corazones, pareja, aniversario, regalo digital">
+    <meta name="robots" content="index, follow">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="Css/style.css">
+    <link rel="stylesheet" href="Css/style.mobile.css" media="only screen and (max-width: 600px)">
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #c27474;
+      }
+      /* Caja de login */
+      #login-box {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(201, 140, 140, 0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+      }
+      #login-box div {
+        background: rgb(165, 197, 202);
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+      }
+      input {
+        padding: 10px;
+        font-size: 16px;
+        width: 200px;
+        margin-top: 10px;
+      }
+      button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      /* Estilos originales */
+      .tree-container {
+        position: absolute;
+        top: 55%;
+        left: 55%;
+        transform: translate(-50%, -50%);
+        width: 700px;
+        height: 700px;
+        z-index: 2;
+      }
+      .animated-heart {
+        transform-origin: center;
+        animation: beat 1s infinite;
+      }
+      @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        20% { transform: scale(1.1); }
+        40% { transform: scale(0.95); }
+        60% { transform: scale(1.08); }
+        80% { transform: scale(1); }
+      }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-box">
+    <div>
+        <h2> 🔐♥️Ingrese la contraseña (PISTA:el dia que todo empezo, 6 cifras 🔐♥️) </h2>
+        <input type="password" id="password" placeholder="Contraseña">
+        <br>
+        <button onclick="verificar()">Entrar</button>
+        <p id="mensaje" style="color:rgb(124, 65, 65);"></p>
+    </div>
+</div>
+
+<!-- CONTENIDO PROTEGIDO -->
+<div id="app" style="display:none;">
+    <div id="floating-objects"></div>
+    <div class="dedication-text" id="dedication-text">
+      <div class="signature" id="signature"></div>
+    </div>
+    <div class="countdown" id="countdown"></div>
+    <div class="tree-container" id="tree-container"></div>
+    <audio src="Music/d4vd - Here With Me (Español + Lyrics) [VAaI-G8quvQ].mp3" id="bg-music" preload="auto"></audio>
+</div>
+
+<script>
+    const PASSWORD_CORRECTA = "090525";
+
+    function verificar() {
+        const pass = document.getElementById("password").value;
+        if (pass === PASSWORD_CORRECTA) {
+            document.getElementById("login-box").style.display = "none";
+            document.getElementById("app").style.display = "block";
+            iniciarAplicacion();
+        } else {
+            document.getElementById("mensaje").innerText = "Contraseña incorrecta.";
+        }
+    }
+
+    function iniciarAplicacion() {
+        // Aquí recién se carga tu animación
+        const script = document.createElement("script");
+        script.src = "Js/script.js";
+        document.body.appendChild(script);
+    }
+</script>
+
+</body>
+</html>
